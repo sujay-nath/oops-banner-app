@@ -1,64 +1,55 @@
-public class OOPSbannerapp {
+public class OOPSBannerApp {
 
-    public static void main(String[] args) {
+    // 1. Static Inner Class to encapsulate Character Data
+    // This follows the Single Responsibility Principle
+    private static class CharacterPattern {
+        private final char character;
+        private final String[] pattern;
 
-        String[] o = getOPattern();
-        String[] p = getPPattern();
-        String[] s = getSPattern();
+        // Constructor to initialize the object
+        public CharacterPattern(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
 
-        // Build banner lines at declaration using methods
-        String[] bannerLines = {
-            String.join("   ", o[0], o[0], p[0], s[0]),
-            String.join("   ", o[1], o[1], p[1], s[1]),
-            String.join("   ", o[2], o[2], p[2], s[2]),
-            String.join("   ", o[3], o[3], p[3], s[3]),
-            String.join("   ", o[4], o[4], p[4], s[4]),
-            String.join("   ", o[5], o[5], p[5], s[5]),
-            String.join("   ", o[6], o[6], p[6], s[6])
-        };
-
-        // Print banner
-        for (String line : bannerLines) {
-            System.out.println(line);
+        public String getLine(int index) {
+            return pattern[index];
+        }
+        
+        public char getCharacter() {
+            return character;
         }
     }
 
-    // Helper method for letter O
-    static String[] getOPattern() {
-        return new String[] {
-            "   *****   ",
-            " **     ** ",
-            "**       **",
-            "**       **",
-            "**       **",
-            " **     ** ",
-            "   *****   "
-        };
-    }
+    public static void main(String[] args) {
+        // 2. Instantiate Character Objects
+        CharacterPattern o = new CharacterPattern('O', new String[]{
+            "  *** ", " * * ", " * * ", " * * ", " * * ", " * * ", "  *** "
+        });
+        
+        CharacterPattern p = new CharacterPattern('P', new String[]{
+            " ***** ", " * * ", " * * ", " ***** ", " * ", " * ", " * "
+        });
+        
+        CharacterPattern s = new CharacterPattern('S', new String[]{
+            "  **** ", " * ", " * ", "  *** ", "      *", "      *", " **** "
+        });
 
-    // Helper method for letter P
-    static String[] getPPattern() {
-        return new String[] {
-            " ******** ",
-            " **     **",
-            " **     **",
-            " ******** ",
-            " **       ",
-            " **       ",
-            " **       "
-        };
-    }
+        // 3. Build the Banner using the Objects
+        // We now pull data from the objects 'o', 'p', and 's'
+        String[] bannerLines = new String[7];
+        for (int i = 0; i < 7; i++) {
+            bannerLines[i] = String.join("", 
+                o.getLine(i), 
+                o.getLine(i), 
+                p.getLine(i), 
+                s.getLine(i)
+            );
+        }
 
-    // Helper method for letter S
-    static String[] getSPattern() {
-        return new String[] {
-            " ******* ",
-            " **      ",
-            " **      ",
-            " ******* ",
-            "       **",
-            "       **",
-            " ******* "
-        };
+        // 4. Render to Console
+        for (String line : bannerLines) {
+            System.out.println(line);
+        }
     }
 }
